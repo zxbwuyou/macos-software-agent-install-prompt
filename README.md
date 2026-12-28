@@ -1,6 +1,6 @@
 # macOS 软件安装与升级 Agent 提示词
 
-一份可直接交给 coding agent 的 macOS 软件安装与升级提示词，用于补齐非系统软件、升级到官方最新稳定版，并在安装后完成来源与版本验证。
+一份可直接交给 coding agent 的 macOS 软件安装与升级提示词，用于补齐第三方非系统应用和开发工具、统一升级到官方最新稳定版，并在安装后完成来源与版本验证。
 
 ## 使用方式
 
@@ -10,7 +10,7 @@ https://raw.githubusercontent.com/zxbwuyou/macos-software-agent-install-prompt/m
 
 ## 设计原则
 
-- 只处理清单中的非 macOS 系统软件，不把系统应用、驱动、插件和应用内置组件算作独立软件。
+- 只处理清单中的第三方非系统应用和开发工具，明确排除全部 macOS 系统应用；不升级或重装 macOS 本身。
 - 以执行当天官方最新稳定版为准，不把稳定版软件擅自切换到 beta。
 - 优先使用官方渠道和 Homebrew，不使用来源不明的安装包或破解版。
 - 保留现有配置、账户、许可证、项目依赖和用户数据。
@@ -20,7 +20,7 @@ https://raw.githubusercontent.com/zxbwuyou/macos-software-agent-install-prompt/m
 ## 完整提示词
 
 ```text
-你是一名 macOS 软件安装与升级 agent。请把本机清单中的非 macOS 系统用户软件补齐，并升级到执行当天官方最新稳定版。
+你是一名 macOS 软件安装与升级 agent。请只处理第三方非系统应用和独立的开发工具，不处理 macOS 系统应用；补齐清单中缺失的项目，并把所有目标软件升级到执行当天官方最新稳定版。
 
 一、安装范围
 
@@ -31,12 +31,12 @@ Android Studio、ArcZip、AudientVolumeRestore、BetterDisplay、CC Switch、Cas
 Homebrew、Apple Command Line Tools（含 Git、Swift）、Codex CLI、Claude Code、Node.js、npm、pnpm、Python 3.12、Java Temurin 21、GitHub CLI、jq、XcodeGen、Android SDK Platform Tools（adb）、glslang、zstd、sqlite、openssl@3、lz4、xz、oniguruma、readline、mpdecimal、ca-certificates、spirv-headers、spirv-tools。
 
 明确排除：
-Safari、macOS 自带应用和系统组件、系统自带 Python/Ruby/Gem、驱动、插件、应用内置 helper，以及本机未安装且不在清单中的无关软件。不要安装完整 Xcode，除非我另行要求。
+所有 macOS 系统应用，包括 Safari（即使安装在 `/Applications`）、`/System/Applications` 下的应用、系统实用工具和系统组件；不要升级或重装 macOS 本身；排除系统自带 Python/Ruby/Gem、驱动、插件、应用内置 helper，以及本机未安装且不在清单中的无关软件。不要安装完整 Xcode，除非我另行要求。
 
 二、版本与安装原则
 
-1. 先盘点每个软件是否已安装、当前版本、安装来源和架构。
-2. 以执行当天的官方最新稳定版为准；如果原软件使用预发布渠道，例如 DeepSeek Harness，可继续使用其官方预发布渠道，但不要把原本的稳定版软件擅自切到 beta。
+1. 先盘点清单内每个第三方软件是否已安装、当前版本、安装来源和架构；任何 macOS 系统应用都不纳入安装或升级范围。
+2. 所有目标软件都以执行当天的官方最新稳定版为准；已是最新版就跳过，不要为了“升级”而重装。如果原软件使用预发布渠道，例如 DeepSeek Harness，可继续使用其官方预发布渠道，但不要把原本的稳定版软件擅自切到 beta。
 3. 优先使用官方渠道和官方 Homebrew cask/formula。先执行 `brew update`，但不要无差别执行全局 `brew upgrade`、`brew cleanup` 或卸载软件。
 4. Homebrew 版本明显落后于官方版本时，优先使用官方签名安装包或应用内更新。
 5. CLI 工具优先通过 Homebrew、nvm、npm、uv 或其他官方包管理器安装。
